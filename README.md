@@ -15,7 +15,7 @@ The overall objective is to understand how the region has evolved over time and 
 
 ## Project Objectives
 
-### Phase I – Historical LULC Analysis
+### Phase I - Historical LULC Analysis
 
 * Generate Land Use Land Cover maps for multiple years.
 * Quantify the spatial extent of each land cover class.
@@ -23,7 +23,7 @@ The overall objective is to understand how the region has evolved over time and 
 * Analyze trends in land cover over the past 20 years.
 * Identify regions experiencing significant land transformation.
 
-### Phase II – LULC Forecasting
+### Phase II - LULC Forecasting
 
 * Develop predictive models using historical LULC observations.
 * Forecast future land cover distribution.
@@ -67,14 +67,17 @@ The analysis investigates land cover dynamics across approximately two decades, 
 
 ## Land Cover Classes
 
-* Forest
-* Agriculture
-* Built-up Area
-* Water Bodies
-* Barren Land
+* Tree cover
+* Shrubland
+* Grassland
+* Cropland
+* Built-up
+* Bare/sparse vegetation
 * Snow and Ice
-* Wetlands
-* Grassland / Shrubland
+* Permanent water bodies
+* Herbaceous wetland
+* Sparse Tree Cover
+* Moss and lichen
 
 ---
 
@@ -82,30 +85,50 @@ The analysis investigates land cover dynamics across approximately two decades, 
 
 ```text
 Remote_Sensing_GEE/
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── classified/
-│
-├── notebooks/
-│
-├── scripts/
-│
-├── models/
-│   └── forecasting/
-│
-├── outputs/
-│   ├── maps/
-│   ├── statistics/
-│   ├── figures/
-│   └── reports/
-│
-├── docs/
-│
-├── README.md
-└── requirements.txt
+|-- gee/
+|   `-- lulc_north_kashmir.js
+|-- forecasting/
+|   `-- ca_markov.py
+|-- config/
+|-- docs/
+|   |-- methodology.md
+|   `-- forecasting.md
+|-- outputs/
+|   `-- examples/
+|-- README.md
+|-- requirements.txt
+`-- .gitignore
 ```
+
+---
+
+## Usage
+
+### Phase I - Historical LULC Analysis
+
+Open `gee/lulc_north_kashmir.js` in the Google Earth Engine Code Editor. Run the script to generate North Kashmir LULC classifications, review the map layers and charts, and start the configured Google Drive export tasks.
+
+### Phase II - LULC Forecasting
+
+Install the Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Place the exported LULC images in `outputs/examples/` using these filenames:
+
+* `LULC_NK_2000.png`
+* `LULC_NK_2010.png`
+* `LULC_NK_2024.png`
+
+Run the CA-Markov forecasting script:
+
+```bash
+python forecasting/ca_markov.py
+```
+
+The default predicted output is written to `outputs/examples/LULC_Predicted_2024.png`.
 
 ---
 
@@ -113,10 +136,12 @@ Remote_Sensing_GEE/
 
 * Google Earth Engine (GEE)
 * Python
+* NumPy
+* Pillow
+* Tabulate
 * GeoPandas
 * Rasterio
 * GDAL
-* NumPy
 * Pandas
 * Matplotlib
 * Scikit-learn (forecasting)

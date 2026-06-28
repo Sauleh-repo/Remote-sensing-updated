@@ -2,7 +2,15 @@ from PIL import Image
 import numpy as np
 import random
 from tabulate import tabulate
+from pathlib import Path
 from typing import Dict, List, Tuple
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE_OUTPUTS_DIR = PROJECT_ROOT / "outputs" / "examples"
+INPUT_2000_PATH = EXAMPLE_OUTPUTS_DIR / "LULC_NK_2000.png"
+INPUT_2010_PATH = EXAMPLE_OUTPUTS_DIR / "LULC_NK_2010.png"
+INPUT_2024_PATH = EXAMPLE_OUTPUTS_DIR / "LULC_NK_2024.png"
+PREDICTED_2024_PATH = EXAMPLE_OUTPUTS_DIR / "LULC_Predicted_2024.png"
 
 # --- LULC Class Definitions and Color Mappings ---
 # Define class names and their corresponding RGB color values
@@ -232,9 +240,9 @@ if __name__ == "__main__":
     try:
         print("Loading historical LULC images...")
         # Load all three images: 2000 and 2010 for training, 2024 for validation.
-        img2000 = MarkovImage.from_file("/content/LULC_NK_2000 (1).png")
-        img2010 = MarkovImage.from_file("/content/LULC_NK_2010 (1).png")
-        img2024_actual = MarkovImage.from_file("/content/LULC_NK_2024.png")
+        img2000 = MarkovImage.from_file(INPUT_2000_PATH)
+        img2010 = MarkovImage.from_file(INPUT_2010_PATH)
+        img2024_actual = MarkovImage.from_file(INPUT_2024_PATH)
 
         # Get image dimensions from a loaded image
         height, width = img2010.imgH, img2010.imgL
@@ -259,7 +267,7 @@ if __name__ == "__main__":
             ca_rules,
             img2010, # Use 2010 as the base for prediction
             builtup_suitability_map,
-            filename="LULC_Predicted_2024.png",
+            filename=PREDICTED_2024_PATH,
             oldname="2010 (Initial)",
             newname="2024 (Predicted)"
         )
